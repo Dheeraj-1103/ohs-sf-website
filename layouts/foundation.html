@@ -69,18 +69,21 @@
       </div>
       <div class="gov-grid">
         {{- range $i, $c := .cards }}
-        <div class="gov-card card reveal d{{ add $i 1 }}">
+        <div class="gov-card card{{ with .color }} accent-{{ . }}{{ end }} reveal d{{ add (div $i 2) 1 }}">
           {{ partial "chip.html" (dict "icon" .icon "color" .color) }}
+          {{- with .meta }}<p class="gov-meta">{{ . }}</p>{{- end }}
           <h3>{{ .title }}</h3>
-          <p>{{ .text | markdownify }}</p>
+          {{- with .text }}<p>{{ . | markdownify }}</p>{{- end }}
+          {{- with .bullets }}
+          <ul class="gov-list">
+            {{- range . }}
+            <li>{{ . | markdownify }}</li>
+            {{- end }}
+          </ul>
+          {{- end }}
         </div>
         {{- end }}
       </div>
-      {{- with .docsButton }}
-      <div class="gov-cta reveal d3" style="margin-top: 36px; display: flex; justify-content: center;">
-        <a href="{{ site.Params.links.governanceDocs }}" target="_blank" rel="noopener" class="btn btn-ghost">{{ . }} {{ partial "icon.html" "arrow-ext-16" }}</a>
-      </div>
-      {{- end }}
     </div>
   </section>
   {{- end }}
@@ -108,52 +111,24 @@
   </section>
   {{- end }}
 
-  <!-- MEMBERSHIP -->
+  <!-- MEMBERSHIP: the options and the member list are on the Members page.
+       id="membership" keeps old /foundation.html#membership links landing here
+       (app.js forwards them to /members.html#membership). -->
   {{- with $p.membership }}
-  <section id="membership" class="membership section-pad">
+  <section id="membership" class="membership-pointer section-pad">
     <div class="wrap">
       <div class="section-head center reveal">
         <span class="eyebrow bare" style="justify-content:center">{{ .label }}</span>
         <h2 class="section-title" style="margin-top:16px">{{ .heading }}</h2>
-        <p class="lead">{{ .lead | markdownify }}</p>
-      </div>
-      <div class="tier-list">
-        {{- range .groups }}
-        <p class="tier-grouplabel reveal">{{ .label }}</p>
-        {{- range .tiers }}
-        <div class="tier-row reveal">
-          <div>
-            <h3>{{ .name }}</h3>
-            <p class="tier-meta">{{ .meta }}</p>
-          </div>
-          <div class="tier-row-body">
-            <p>{{ .text | markdownify }}</p>
-          </div>
-        </div>
-        {{- end }}
+        {{- with .lead }}
+        <p class="lead">{{ . | markdownify }}</p>
         {{- end }}
       </div>
-
-      <!-- GOVERNANCE DOCS CALLOUT -->
-      {{- with .docs }}
-      <div class="gov-docs-callout reveal">
-        <div class="gov-docs-left">
-          {{ partial "chip.html" (dict "icon" "document" "color" "core") }}
-          <div>
-            <h3>{{ .title }}</h3>
-            <p>{{ .text | markdownify }}</p>
-          </div>
-        </div>
-        <a href="{{ site.Params.links.governanceDocs }}" target="_blank" rel="noopener" class="btn btn-ghost" style="white-space:nowrap">{{ .button }} {{ partial "icon.html" "arrow-ext-16" }}</a>
-      </div>
-      {{- end }}
-
       <div class="membership-cta reveal">
-        <a href="{{ site.Params.links.lfxEnrollment }}" target="_blank" rel="noopener" class="btn btn-primary">{{ .joinButton }} {{ partial "icon.html" "arrow-ext-16" }}</a>
-        <a href="mailto:{{ site.Params.contact.membership }}" class="btn btn-ghost">{{ .contactButton }}</a>
+        {{- range .buttons }}
+        {{ partial "button.html" . }}
+        {{- end }}
       </div>
-
-      {{ partial "members-directory.html" (dict "copy" .directory) }}
     </div>
   </section>
   {{- end }}

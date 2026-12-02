@@ -50,11 +50,9 @@ diagram:
 
 pillars:
   label: Three pillars
-  heading: One foundation, three pillars of work.
+  heading: One foundation, three pillars.
   lead: >-
-    An umbrella structure that maintains the building blocks developers rely on today, opens the
-    fastest path to building a next-gen digital health solution, and creates a neutral space for
-    what comes next.
+    Core FHIR libraries, a composable runtime, and shared AI building blocks — built in the open.
   button: Explore all projects
 
 why:
@@ -82,17 +80,17 @@ why:
 # Logo strip of members whose tier has showOnHome: true (data/members.yaml).
 # Hidden while there are no such members.
 members:
-  label: Premier members
-  heading: Backed by our premier members.
-  link: Meet all our members
+  label: Premier members & strategic partners
+  heading: Backed by our premier members and strategic partners.
+  link: Meet all members & supporters
 
 cta:
   label: The ask
   heading: Help us build the future of global digital health.
   lead: >-
-    We're recruiting founding members ahead of our official launch. Take a seat at the table shaping
-    the charter, budget and direction.
+    We're recruiting founding members ahead of our official launch at WHA '27. Take a seat at the
+    table shaping the charter, budget and direction.
   buttons:
-    - { label: Become a founding member, url: /foundation.html#membership, style: light }
+    - { label: Become a founding member, url: /members.html#membership, style: light }
     - { label: Join the community, url: /community.html, style: on-dark }
 ---

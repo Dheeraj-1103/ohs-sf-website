@@ -15,14 +15,12 @@ pillars:
   name: FHIR Foundations
   status: Active
   home:
-    heading: FHIR-native core libraries
+    heading: FHIR Foundations
     body: >-
-      The foundational libraries for working with FHIR. Includes new multi-platform kotlin FHIR SDK and
-      battle-tested components for Android, access control and analytics, sustained by an active community
-      of technical partners.
+      Kotlin Multiplatform (KMP) FHIR libraries and SDKs for offline-first apps, access control, and analytics.
     bullets:
-    - 'Core FHIR Libraries: kotlin-fhir, kotlin-fhirpath'
-    - Client SDK and server side libraries for building on FHIR
+    - kotlin-fhir & kotlin-fhirpath core libraries
+    - KMP & Android FHIR SDKs, Gateway, Analytics
     - HL7® FHIR® interoperability by default
     linkLabel: Explore FHIR Foundations
     diagramDesc: FHIR-native core libraries
@@ -100,24 +98,23 @@ pillars:
       linkLabel: View repository
 - id: toolkit
   num: '02'
-  name: Reference Toolkit
+  name: OHS Player
   status: Active
   home:
-    heading: Multiplatform AI-ready Reference Toolkit
+    heading: OHS Player
     body: >-
-      The fastest way to develop and deploy a next-gen digital health solution — a complete, composable
-      reference implementation built on the FHIR Foundations libraries, ready for Android, iOS and web.
+      Composable, AI-ready reference runtime and starter apps for Android, iOS, and web.
     bullets:
-    - OHS Player — the reference runtime
+    - Reference runtime built on FHIR Foundations
     - KMP client app, web portal & backend
     - AI-ready by design
-    linkLabel: Explore the toolkit
+    linkLabel: Explore OHS Player
     diagramDesc: Multiplatform, AI-ready
   projects:
-    heading: Multiplatform AI-ready Reference Toolkit
+    heading: OHS Player
     body: >-
-      The fastest way to develop and deploy a next-gen digital health solution — a complete, composable
-      reference implementation built on the FHIR Foundations libraries.
+      A composable, AI-ready reference runtime and starter apps built on FHIR Foundations for
+      Android, iOS, and web.
     collectionUrl: https://github.com/orgs/ohs-foundation/repositories?q=topic:ohs-player
     items:
     - name: OHS Player
@@ -163,17 +160,15 @@ pillars:
 - id: ai
   num: '03'
   name: AI Commons
-  status: Launching
+  status: Active
   home:
-    heading: AI Commons for Global Digital Health
+    heading: AI Commons
     body: >-
-      A neutral space for collaboration on safe, effective and Verifiable AI for Global Health — focused
-      on model-agnostic capabilities like evals, benchmarks, tooling for Verifiable AI, developed with
-      the WHO and partners.
+      Open, model-agnostic tooling for safe, verifiable health AI — with the WHO and partners.
     bullets:
-    - Tooling to support Evals & benchmarks for Health AI
-    - Model-agnostic libraries, relevant skills & MCPs
-    - Open and modular by design
+    - Health AI evals & benchmarks
+    - Model-agnostic skills & Health MCPs
+    - Open, modular, and verifiable
     linkLabel: Explore AI Commons
     diagramDesc: Safe, verifiable AI · with the WHO
   projects:
@@ -188,8 +183,8 @@ pillars:
       description: >-
         Supporting "verifiable AI" efforts with the WHO and ecosystem partners to ensure safe development
         and adoption of health AI.
-      status: Forming
-      statusStyle: incubating
+      status: Active
+      statusStyle: active
       tech: Partnership
       link: /foundation.html#mission
       linkLabel: Read the charter
@@ -199,10 +194,10 @@ pillars:
       description: >-
         Open tooling and shared datasets to measure the safety, quality and effectiveness of AI applied
         to global health workflows.
-      status: Incubating
-      statusStyle: incubating
+      status: Active
+      statusStyle: active
       tech: Model-agnostic
-      link: /community.html#involved
+      link: /community.html#get-involved
       linkLabel: Get involved
     - name: Health MCPs
       kind: MCP

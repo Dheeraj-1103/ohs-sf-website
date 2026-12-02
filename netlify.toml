@@ -28,6 +28,18 @@
   to = "/community.html#working-groups"
   status = 302
 
+# The Members page lives at /members.html; serve it at /members too.
+[[redirects]]
+  from = "/members"
+  to = "/members.html"
+  status = 200
+
+# Membership Value Proposition deck (public, un-PIN-gated).
+[[redirects]]
+  from = "/membership-deck"
+  to = "/decks/membership-deck/"
+  status = 302
+
 # The blog index lives at /blog.html; send /blog/ there too.
 [[redirects]]
   from = "/blog/"

@@ -412,6 +412,8 @@
 .pillar {
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .pillar .pillar-top {
@@ -421,21 +423,21 @@
 }
 
 .pillar h3 {
-  margin-top: 22px;
+  margin-top: 16px;
   font-size: clamp(1.5rem, 2.4vw, 2rem);
 }
 
 .pillar p {
-  margin-top: 14px;
+  margin-top: 10px;
   color: var(--ink-soft);
 }
 
 .pillar ul {
   list-style: none;
-  margin: 22px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   display: grid;
-  gap: 11px;
+  gap: 9px;
 }
 
 .pillar ul li {
@@ -451,7 +453,8 @@
 }
 
 .pillar .pillar-foot {
-  margin-top: 26px;
+  margin-top: auto;
+  padding-top: 22px;
 }
 
 .pillar.core {

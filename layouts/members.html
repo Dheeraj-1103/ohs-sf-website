@@ -1,0 +1,175 @@
+{{ define "main" }}
+  {{- $p := .Params }}
+  {{- /* Tier groups from data/members.yaml (pending ones are left out on the live site). */}}
+  {{- $groups := partial "members/groups.html" "all" }}
+
+  <!-- HERO -->
+  {{- with $p.hero }}
+  <section class="page-hero" data-screen-label="Members hero">
+    <div class="wrap">
+      <span class="eyebrow reveal in">{{ .label }}</span>
+      <h1 class="reveal in" style="margin-top:18px; max-width:18ch">{{ .heading }}</h1>
+      <p class="lead reveal in d1">{{ .lead | markdownify }}</p>
+    </div>
+  </section>
+  {{- end }}
+
+  <!-- BANDS: members, supporting organisations, advisory support. Each band lists
+       one or more tiers (content/members.md → bands); a band with nothing to show is hidden. -->
+  {{- $shown := 0 }}
+  {{- range $band := $p.bands }}
+    {{- $bandGroups := slice }}
+    {{- range $id := $band.tiers }}
+      {{- range $groups }}{{ if eq .tier.id $id }}{{ $bandGroups = $bandGroups | append . }}{{ end }}{{ end }}
+    {{- end }}
+    {{- with $bandGroups }}
+  <section id="{{ $band.id }}" class="members-band section-pad"{{ if modBool $shown 2 | not }} style="background:var(--bg-2)"{{ end }}>
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow bare" style="justify-content:center">{{ $band.label }}</span>
+        <h2 class="section-title" style="margin-top:16px">{{ $band.heading }}</h2>
+        {{- with $band.lead }}
+        <p class="lead">{{ . | markdownify }}</p>
+        {{- end }}
+      </div>
+      {{- range $bandGroups }}
+        {{- $featured := in ($band.featured | default slice) .tier.id }}
+      <div class="member-tier reveal">
+        {{- if gt (len $bandGroups) 1 }}
+        <p class="tier-grouplabel">{{ .tier.name }}</p>
+        {{- end }}
+        <div class="member-grid{{ if $featured }} is-featured{{ end }}{{ with $band.columns }} cols-{{ . }}{{ end }}">
+          {{- range .members }}
+          {{ partial "members/card.html" (merge . (dict "featured" $featured)) }}
+          {{- end }}
+        </div>
+      </div>
+      {{- end }}
+      {{- with $band.link }}
+      <div class="members-more reveal">
+        <a href="{{ partial "url.html" .url }}" class="textlink">{{ .label }} {{ partial "icon.html" "arrow-right-16" }}</a>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+      {{- $shown = add $shown 1 }}
+    {{- end }}
+  {{- end }}
+
+  <!-- MEMBERSHIP: the options, prices and benefits (old /foundation.html#membership links are forwarded here by app.js) -->
+  {{- with $p.membership }}
+  <section id="membership" class="membership section-pad"{{ if modBool $shown 2 | not }} style="background:var(--bg-2)"{{ end }}>
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow bare" style="justify-content:center">{{ .label }}</span>
+        <h2 class="section-title" style="margin-top:16px">{{ .heading }}</h2>
+        <p class="lead">{{ .lead | markdownify }}</p>
+      </div>
+      {{- with .docs }}
+      {{- $docs := . }}
+      <div class="gov-docs-callout reveal">
+        <div class="gov-docs-left">
+          {{ partial "chip.html" (dict "icon" "document" "color" "core") }}
+          <div>
+            <h3>{{ $docs.title }}</h3>
+            <p>{{ $docs.text | markdownify }}</p>
+            {{- with $docs.note }}<p class="gov-docs-note">{{ . | markdownify }}</p>{{- end }}
+          </div>
+        </div>
+        {{- with $docs.url }}
+        <a href="{{ partial "url.html" . }}" target="_blank" rel="noopener" class="btn btn-ghost" style="white-space:nowrap">{{ $docs.button | default "Open" }} {{ partial "icon.html" "arrow-ext-16" }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+
+      <div class="membership-cta reveal">
+        <a href="{{ site.Params.links.lfxEnrollment }}" target="_blank" rel="noopener" class="btn btn-primary">{{ .joinButton }} {{ partial "icon.html" "arrow-ext-16" }}</a>
+        <a href="mailto:{{ site.Params.contact.membership }}" class="btn btn-ghost">{{ .contactButton }}</a>
+        {{- with .optionsButton }}
+        <a href="#membership-options" class="textlink membership-options-link">{{ . }} {{ partial "icon.html" "arrow-down-16" }}</a>
+        {{- end }}
+      </div>
+
+      <!-- MEMBERSHIP TIERS -->
+      <div id="membership-options" class="tier-list">
+        {{- range .groups }}
+        <p class="tier-grouplabel reveal">{{ .label }}</p>
+        <div class="tier-grid{{ with .columns }} cols-{{ . }}{{ end }}">
+          {{- range .tiers }}
+          <div class="tier-card card reveal{{ with .color }} accent-{{ . }}{{ end }}">
+            <div class="tier-card-head">
+              <h3>{{ .name }}</h3>
+              {{- with .price }}<p class="tier-price">{{ . }}</p>{{- end }}
+              {{- with .meta }}<p class="tier-meta">{{ . }}</p>{{- end }}
+            </div>
+            <div class="tier-card-body">
+              {{- with .summary }}<p class="tier-summary">{{ . | markdownify }}</p>{{- end }}
+              {{- with .bullets }}
+              <ul class="tier-bullets">
+                {{- range . }}
+                <li>{{ . | markdownify }}</li>
+                {{- end }}
+              </ul>
+              {{- end }}
+              {{- if and (not .summary) (not .bullets) .text }}
+              <p class="tier-summary">{{ .text | markdownify }}</p>
+              {{- end }}
+            </div>
+          </div>
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+
+      <!-- GENERAL FEE SCHEDULE -->
+      {{- with .feeSchedule }}
+      {{- $cols := .columns }}
+      <div id="fee-schedule" class="fee-schedule reveal">
+        <div class="subsection-head">
+          <span class="eyebrow bare">{{ .label }}</span>
+          <h3>{{ .heading }}</h3>
+          {{- with .lead }}<p class="lead-sm">{{ . | markdownify }}</p>{{- end }}
+        </div>
+        <div class="fee-table-wrap">
+          <table class="fee-table">
+            <thead>
+              <tr>
+                {{- range $i, $col := $cols }}
+                <th scope="col"{{ if eq $i 2 }} class="is-highlight"{{ end }}>{{ $col }}</th>
+                {{- end }}
+              </tr>
+            </thead>
+            <tbody>
+              {{- range .rows }}
+              <tr>
+                <th scope="row">{{ .size }}</th>
+                <td class="num" data-label="{{ index $cols 1 }}">{{ .combined }}</td>
+                <td class="num is-highlight" data-label="{{ index $cols 2 }}">{{ .ohs }}</td>
+                <td class="num" data-label="{{ index $cols 3 }}">{{ .lf }}</td>
+              </tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+        {{- with .footnotes }}
+        <div class="fee-footnotes">
+          {{- range . }}
+          <p>{{ . | markdownify }}</p>
+          {{- end }}
+        </div>
+        {{- end }}
+        {{- with .benefitsLink }}
+        <div class="fee-benefits-row">
+          <a href="{{ partial "url.html" .url }}" target="_blank" rel="noopener" class="textlink fee-benefits-link">{{ .label }} {{ partial "icon.html" "arrow-ext-16" }}</a>
+        </div>
+        {{- end }}
+      </div>
+      {{- end }}
+
+      {{- with .contactNote }}
+      <p class="membership-cta-note reveal">{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+{{ end }}

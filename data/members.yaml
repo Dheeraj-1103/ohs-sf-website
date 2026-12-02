@@ -1,36 +1,226 @@
-# Foundation members — shown on the home page (tiers with showOnHome: true)
-# and in the "Our members" directory on the Foundation page (/foundation.html#members).
+# Organisations on the Members page (/members), grouped into the bands below.
+# Tiers marked showOnHome: true also appear in the logo strip on the home page.
 #
-# TIERS — display order follows this list. Rename, add or remove tiers freely;
-# members point at a tier by its `id`.
+# TIERS — display order follows this list; members point at a tier by its `id`.
+#   The Members page puts the tiers into three separate bands:
+#   Foundation members (premier_strategic, general_associate), Supporting
+#   organisations (supporters) and Advisory support (advisory_support).
 #
-# MEMBERS — within a tier, members appear in the order listed here.
-#   name:  organisation name (shown under the logo, and used as the logo's alt text)
-#   tier:  a tier id from the list above
-#   url:   their website (optional)
-#   logo:  a file in assets/members/ (optional — SVG preferred; PNG/JPG/WebP are
-#          resized automatically). Without a logo, the name's initials are shown.
+#   sortByName: true shows that tier's organisations in alphabetical order,
+#   whatever their order below (used for the supporting organisations).
 #
-# Example:
-#   - name: Example Health
-#     tier: premier
-#     url: https://example.org
-#     logo: example-health.svg
+# MEMBERS — within a tier, organisations appear in the order listed here
+#   (unless the tier has sortByName: true).
+#   name:     organisation name (the logo's alt text, read out by screen readers)
+#   tier:     a tier id from the list above
+#   url:      their website (optional)
+#   logo:     a file in assets/members/ (optional — SVG preferred; PNG/JPG/WebP
+#             are resized automatically). Without a logo, the name's initials show.
+#   logoDark: the version for dark backgrounds, used in dark mode — a file in
+#             assets/members/dark/ (optional; without it the normal logo is used).
+#             Marked "official" below when the organisation supplied it; the
+#             others were made from the normal logo by turning its dark colours
+#             white, until an official one arrives.
+#   pending:  true while the organisation's sign-off is still outstanding. Pending
+#             organisations show on Netlify previews and on `hugo server`, but
+#             never on the live site. Remove the line once they've approved.
+#   logoScale: optional size tweak, e.g. 1.2 or 0.85. Logos are balanced
+#             automatically by their shape; use this only if one still looks
+#             too big or too small next to the others.
+#   logoWidth: optional exact width in pixels, for a logo whose brand rules set a
+#             minimum on-screen width (it overrides the automatic size).
 #
-# When there are no members, the members sections are hidden.
-# The heading of the home page strip is in content/_index.md (members:), and
-# the heading of the Foundation page directory in content/foundation.md.
-
+# Never list Ona: Recode Labs replaces it.
 
 tiers:
-  - id: premier
-    name: Premier
+  - id: premier_strategic
+    name: Premier members & strategic partners
     showOnHome: true
-  - id: general
-    name: General
-  - id: associate
-    name: Associate
-  - id: implementer
-    name: Implementer
+  - id: general_associate
+    name: General & associate members
+  - id: supporters
+    name: Supporting organisations
+    sortByName: true
+  - id: advisory_support
+    name: With advisory support from
 
-members: []
+members:
+  # Premier members & strategic partners
+  - name: Google
+    tier: premier_strategic
+    url: https://www.google.com
+    logo: google.svg
+  - name: Anthropic
+    tier: premier_strategic
+    url: https://www.anthropic.com
+    logo: anthropic.svg
+    logoDark: dark/anthropic.svg
+  - name: Endless Health
+    tier: premier_strategic
+    url: https://endlessglobal.com
+    logo: endless-health.png
+    logoDark: dark/endless-health.png   # official
+  - name: World Health Organization
+    tier: premier_strategic
+    url: https://www.who.int
+    logo: who.svg
+
+  # General & associate members
+  - name: IntelliSOFT Consulting
+    tier: general_associate
+    url: https://intellisoftkenya.com
+    logo: intellisoft-consulting.png
+    logoDark: dark/intellisoft-consulting.png
+  - name: Nawi
+    tier: general_associate
+    url: https://nawi.ke
+    logo: nawi.svg 
+  - name: Recode Labs
+    tier: general_associate
+    url: https://www.recodelabs.org
+    logo: recode-labs.svg               
+    logoDark: dark/recode-labs.svg
+  - name: Clinton Health Access Initiative
+    tier: general_associate
+    url: https://www.clintonhealthaccess.org
+    logo: chai.svg
+    logoDark: dark/chai.svg
+  - name: Johns Hopkins University
+    tier: general_associate
+    url: https://www.jhu.edu
+    logo: johns-hopkins-university.svg
+    logoDark: dark/johns-hopkins-university.svg
+  - name: Asia Pacific College
+    tier: general_associate
+    url: https://www.apc.edu.ph
+    logo: asia-pacific-college.png
+  - name: Ateneo de Zamboanga University
+    tier: general_associate
+    url: https://www.adzu.edu.ph
+    logo: ateneo-de-zamboanga-university.png
+  - name: DHIT
+    tier: general_associate
+    url: https://www.dhitglobal.org
+    logo: dhit.png
+    logoDark: dark/dhit.png   # official
+  - name: HISP
+    tier: general_associate
+    url: https://www.hisp.org
+    logo: hisp.svg
+    logoDark: dark/hisp.svg
+  - name: Open Healthcare Network Foundation
+    tier: general_associate
+    url: https://ohc.network
+    logo: open-healthcare-network-foundation.svg
+    logoDark: dark/open-healthcare-network-foundation.svg   # official
+  - name: RECAINSA
+    tier: general_associate
+    url: https://recainsa.org
+    logo: recainsa.png
+    logoDark: dark/recainsa.png
+  - name: SREDH Consortium
+    tier: general_associate
+    url: https://www.sredhconsortium.org
+    logo: sredh-consortium.png
+  - name: Universidad de Zamboanga
+    tier: general_associate
+    url: https://www.uz.edu.ph
+    logo: universidad-de-zamboanga.png
+  - name: Western Mindanao State University
+    tier: general_associate
+    url: https://www.wmsu.edu.ph
+    logo: western-mindanao-state-university.png
+
+  # Supporting organisations
+  - name: AeHIN
+    tier: supporters
+    url: https://www.aehin.org
+    logo: aehin.svg
+  - name: Argusoft
+    tier: supporters
+    url: https://www.argusoft.com
+    logo: argusoft.svg
+    logoDark: dark/argusoft.svg
+  - name: HELINA
+    tier: supporters
+    url: https://helina.africa
+    logo: helina.png
+    logoDark: dark/helina.png
+  - name: IPRD Solutions
+    tier: supporters
+    url: https://www.iprdsolutions.com
+    logo: iprd-solutions.png
+    logoDark: dark/iprd-solutions.png   # official
+  - name: Jacaranda Health
+    tier: supporters
+    url: https://jacarandahealth.org
+    logo: jacaranda-health.png
+    logoDark: dark/jacaranda-health.png   # official
+  - name: Khushi Baby
+    tier: supporters
+    url: https://www.khushibaby.org
+    logo: khushi-baby.png
+    logoDark: dark/khushi-baby.png
+  - name: Living Goods
+    tier: supporters
+    url: https://livinggoods.org
+    logo: living-goods.png
+    logoDark: dark/living-goods.png
+  - name: Madiro
+    tier: supporters
+    url: https://www.madiro.org
+    logo: madiro.svg
+    logoDark: dark/madiro.svg
+  - name: Medtronic LABS
+    tier: supporters
+    url: https://www.medtroniclabs.org
+    logo: medtronic-labs.svg
+    logoDark: dark/medtronic-labs.svg   # official
+  - name: Microsoft
+    tier: supporters
+    url: https://www.microsoft.com
+    logo: microsoft.svg
+    logoDark: dark/microsoft.svg
+  - name: OpenMRS
+    tier: supporters
+    url: https://openmrs.org
+    logo: openmrs.svg
+    logoDark: dark/openmrs.svg   # official
+  - name: PATH
+    tier: supporters
+    url: https://www.path.org
+    logo: path.svg
+    logoDark: dark/path.svg   # official
+  - name: SUMMIT Institute for Development
+    tier: supporters
+    url: https://www.sid-indonesia.org
+    logo: summit-sid.png
+    logoDark: dark/summit-sid.png   # official
+  - name: The Agency Fund
+    tier: supporters
+    url: https://www.agency.fund
+    logo: the-agency-fund.png
+    logoDark: dark/the-agency-fund.png
+  - name: turn.io
+    tier: supporters
+    url: https://www.turn.io
+    logo: turn-io.svg
+    logoDark: dark/turn-io.svg
+  - name: UW Digital Initiatives Group
+    tier: supporters
+    url: https://digi.uw.edu
+    logo: uw-digi.png
+    logoDark: dark/uw-digi.png   # official
+
+  # With advisory support from
+  - name: The World Bank Group
+    tier: advisory_support
+    url: https://www.worldbank.org
+    logo: world-bank-group.svg
+    logoDark: dark/world-bank-group.svg
+  #- name: UNICEF Innovation
+  #  tier: advisory_support
+  #  url: https://www.unicef.org/innovation
+  #  logo: unicef-innovation.png
+  #  logoDark: dark/unicef-innovation.png   # official
+  #  pending: true
