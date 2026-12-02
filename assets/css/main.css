@@ -426,9 +426,9 @@ section { position: relative; }
 @media (max-width: 920px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
-/* Menu button instead of the full menu below 1100px: with six menu items, the
+/* Menu button instead of the full menu below 1200px: with seven menu items, the
    header no longer fits on one line below that width. */
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .nav-links { display: none; }
   .nav-toggle { display: flex; }
   .mobile-nav { display: block; }
