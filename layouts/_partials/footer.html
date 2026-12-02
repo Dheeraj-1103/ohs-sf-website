@@ -20,7 +20,9 @@
             {{- end }}
             {{- end }}
             {{- range index site.Menus (lower .menu) }}
-            <li><a href="{{ partial "url.html" .URL }}">{{ .Name }}</a></li>
+            {{- $url := partial "url.html" .URL -}}
+            {{- $isExt := or (strings.HasPrefix $url "http://") (strings.HasPrefix $url "https://") -}}
+            <li><a href="{{ $url }}"{{ if $isExt }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a></li>
             {{- end }}
           </ul>
         </div>

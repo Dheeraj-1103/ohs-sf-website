@@ -68,6 +68,7 @@ menus:
     - { identifier: members,    name: Members,    url: /members.html,    weight: 15 }
     - { identifier: projects,   name: Projects,   url: /projects.html,   weight: 20 }
     - { identifier: docs,       name: Docs,       url: https://docs.ohs.foundation, weight: 25 }
+    - { identifier: labs,       name: Labs,       url: https://labs.ohs.foundation, weight: 27 }
     - { identifier: community,  name: Community,  url: /community.html,  weight: 30 }
     - { identifier: blog,       name: Blog,       url: /blog.html,       weight: 40 }
 
@@ -78,6 +79,7 @@ menus:
     - { name: Members,           url: /members.html,               weight: 30 }
     - { name: Become a member,   url: /members.html#membership,    weight: 40 }
   footerProjects:              # shown after the pillar links (from data/pillars.yaml)
+    - { name: Labs,              url: "@labs",                     weight: 5 }
     - { name: Get involved,      url: /projects.html#get-involved, weight: 10 }
   footerCommunity:
     - { name: Get involved,      url: /community.html#involved,    weight: 10 }
@@ -164,6 +166,7 @@ params:
   # Shared links — use them in content as @discord, @calendar, @github …
   links:
     docs: https://docs.ohs.foundation
+    labs: https://labs.ohs.foundation
     github: https://github.com/ohs-foundation
     linkedin: https://www.linkedin.com/company/ohs-sf/
     discord: https://discord.gg/sfgUU7AHZT
