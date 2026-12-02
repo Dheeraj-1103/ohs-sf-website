@@ -59,7 +59,7 @@ members:
     tier: premier_strategic
     url: https://endlessglobal.com
     logo: endless-health.png
-    logoDark: dark/endless-health.png   # official
+    logoDark: dark/endless-health.png
   - name: World Health Organization
     tier: premier_strategic
     url: https://www.who.int
