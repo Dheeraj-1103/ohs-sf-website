@@ -282,7 +282,7 @@ test('Hugo renders foundation.html and members.html with 4-part governance, 6-ba
     for (const pillarHeading of ['FHIR Foundations', 'OHS Player', 'AI Commons']) {
       assert.ok(homeHtml.includes(`<h3>${pillarHeading}</h3>`), `Expected <h3>${pillarHeading}</h3> in index.html`);
     }
-    for (const pillarTag of ['Pillar 01 · Active', 'Pillar 02 · Active', 'Pillar 03 · Launching']) {
+    for (const pillarTag of ['Pillar 01 · Active', 'Pillar 02 · Active', 'Pillar 03 · Active']) {
       assert.ok(homeHtml.includes(pillarTag), `Expected "${pillarTag}" in index.html`);
     }
     assert.ok(
