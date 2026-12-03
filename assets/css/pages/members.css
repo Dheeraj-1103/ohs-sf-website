@@ -23,9 +23,13 @@
 .members-band .member-tier { max-width: 1180px; }
 .members-band .member-tier:first-of-type { margin-top: 44px; }
 
-/* Membership options (#membership) */
+/* Membership options (#membership, #founding-cohort) */
 .membership {
   scroll-margin-top: 70px;
+}
+
+#founding-cohort {
+  scroll-margin-top: calc(72px + clamp(24px, 3vw, 44px));
 }
 
 .membership .section-head {

@@ -151,3 +151,36 @@ test('membership links point at the Members page', () => {
   const names = [...footer.matchAll(/name:\s*([^,]+?),/g)].map((m) => m[1].trim());
   assert.deepStrictEqual(names, ['Mission & charter', 'Governance', 'Members', 'Become a member']);
 });
+
+test('Members page exposes #founding-cohort anchor alongside #membership with scroll offset', () => {
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  assert.match(
+    toml,
+    /from\s*=\s*"\/members"\s*\n\s*to\s*=\s*"\/members\.html"\s*\n\s*status\s*=\s*200/,
+    'Expected netlify.toml to rewrite /members to /members.html with status 200',
+  );
+
+  const hugoBin = findHugoBinary();
+  assert.ok(hugoBin, 'hugo binary is required to verify rendered #founding-cohort anchor');
+
+  for (const env of ['production', 'preview']) {
+    const built = build(hugoBin, env, ['members.html']);
+    const html = built['members.html'];
+    const membershipIdx = html.search(/id="?membership"?/);
+    const foundingIdx = html.search(/id="?founding-cohort"?/);
+    const headingIdx = html.indexOf('Join the founding cohort.');
+
+    assert.ok(membershipIdx !== -1, `${env} members.html missing #membership anchor`);
+    assert.ok(foundingIdx !== -1, `${env} members.html missing #founding-cohort anchor`);
+    assert.ok(headingIdx !== -1, `${env} members.html missing "Join the founding cohort." heading`);
+    assert.ok(
+      membershipIdx < foundingIdx && foundingIdx < headingIdx,
+      `${env} members.html should place #founding-cohort inside #membership ahead of "Join the founding cohort."`,
+    );
+    assert.match(
+      html,
+      /#founding-cohort\s*\{[^}]*scroll-margin-top:/,
+      `${env} members.html inline CSS should define scroll-margin-top on #founding-cohort`,
+    );
+  }
+});

@@ -56,10 +56,10 @@
     {{- end }}
   {{- end }}
 
-  <!-- MEMBERSHIP: the options, prices and benefits (old /foundation.html#membership links are forwarded here by app.js) -->
+  <!-- MEMBERSHIP: the options, prices and benefits (#membership and #founding-cohort both land here; old /foundation.html#membership links are forwarded by app.js) -->
   {{- with $p.membership }}
   <section id="membership" class="membership section-pad"{{ if modBool $shown 2 | not }} style="background:var(--bg-2)"{{ end }}>
-    <div class="wrap">
+    <div id="founding-cohort" class="wrap">
       <div class="section-head center reveal">
         <span class="eyebrow bare" style="justify-content:center">{{ .label }}</span>
         <h2 class="section-title" style="margin-top:16px">{{ .heading }}</h2>
