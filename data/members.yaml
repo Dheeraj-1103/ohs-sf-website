@@ -85,11 +85,11 @@ members:
     url: https://www.clintonhealthaccess.org
     logo: chai.svg
     logoDark: dark/chai.svg
-  - name: Johns Hopkins University
+  - name: Center for Global Digital Health Innovation (Johns Hopkins Bloomberg School of Public Health)
     tier: general_associate
-    url: https://www.jhu.edu
-    logo: johns-hopkins-university.svg
-    logoDark: dark/johns-hopkins-university.svg
+    url: https://publichealth.jhu.edu/center-for-global-digital-health-innovation
+    logo: jhu-center-for-global-digital-health-innovation.png
+    logoDark: dark/jhu-center-for-global-digital-health-innovation.png
   - name: Asia Pacific College
     tier: general_associate
     url: https://www.apc.edu.ph
