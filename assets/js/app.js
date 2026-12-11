@@ -140,7 +140,9 @@
     var t = formatEventTime(e.start);
     var label = EVENT_CATEGORY_LABEL[e.category] || 'Event';
     var tagClass = EVENT_CATEGORY_TAG_CLASS[e.category] || 'tag etag';
-    var whereText = e.isOnline ? 'Online' : (e.location ? esc(e.location) : 'Location to be confirmed');
+    var whereText = e.isOnline
+      ? (e.location ? esc(e.location) + ' · Online' : 'Online') // hybrid events show both
+      : (e.location ? esc(e.location) : 'Location to be confirmed');
 
     var actions = '';
     if (e.joinUrl) {

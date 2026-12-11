@@ -264,6 +264,14 @@ function exdates(props) {
 
 const VIDEO_DOMAIN = /(meet\.google\.com|zoom\.us|teams\.microsoft\.com|webex\.com|discord\.gg|discord\.com)/i;
 
+// Plain-text LOCATION values that describe an online call rather than a venue.
+// The value must START with an online word and then end, open a bracket or
+// dash, or continue with a meeting word ("Zoom Meeting", "Online (Zoom)",
+// "Online via Teams"). Anything else is a venue name, so "Online Learning
+// Centre, London" and "Zoom Conference Centre, Bangkok" stay in-person.
+// TBD/TBA are deliberately absent: they mean an unconfirmed venue.
+const ONLINE_LOCATION = /^(?:online|virtual|remote|google meet|zoom|(?:ms |microsoft )?teams|discord)(?:\s*$|\s*[(:]|\s+[-–]|\s+(?:meeting|call|event|session|webinar|workshop|room|link|via|server|channel)\b)/i;
+
 // Meeting links (particularly Discord ones) are often wrapped in a Google
 // Calendar click-tracking redirect — e.g. https://www.google.com/url?q=
 // https://discord.gg/xyz&sa=D&... — so search for the bare known-domain
@@ -303,12 +311,14 @@ function resolveJoinUrl(location, description) {
 
 // Absence of a recognized online link is NOT evidence of an in-person event
 // (e.g. Discord-based calls have no LOCATION at all) — only a LOCATION that
-// itself doesn't look like a link/video domain counts as a physical venue.
+// itself doesn't look like a link/video domain/online placeholder counts as
+// a physical venue.
 function locationLooksPhysical(location) {
-  if (!location) return false;
-  const l = location.trim();
+  const l = (location || '').trim();
+  if (!l) return false;
   if (/^https?:\/\//i.test(l)) return false;
   if (VIDEO_DOMAIN.test(l)) return false;
+  if (ONLINE_LOCATION.test(l)) return false;
   return true;
 }
 
@@ -374,7 +384,9 @@ function buildEvent(props, now, overridden) {
     start: start.toISOString(),
     end: new Date(start.getTime() + durationMs).toISOString(),
     recurring,
-    location: isOnline ? null : location,
+    // A venue is always kept (hybrid events); an online placeholder is dropped
+    // once a join link exists, otherwise kept so the card can still say "Online".
+    location: isOnline && !locationLooksPhysical(location) ? null : location,
     joinUrl,
     isOnline,
     dialInUrl: dialInMatch ? dialInMatch[0] : null
@@ -414,4 +426,4 @@ exports.handler = async () => {
 };
 
 // Exposed for tests (tests/community-events.test.js).
-exports._internal = { extractVEvents, unfold, buildEvent, overriddenOccurrences, zonedTimeToUtc };
+exports._internal = { extractVEvents, unfold, buildEvent, overriddenOccurrences, zonedTimeToUtc, locationLooksPhysical };

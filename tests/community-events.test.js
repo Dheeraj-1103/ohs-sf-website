@@ -78,6 +78,100 @@ test('physical LOCATION marks an in-person event; meet links are cleaned', () =>
   assert.strictEqual(byTitle.Online.joinUrl, 'https://meet.google.com/abc-defg-hij');
 });
 
+const MEET = 'https://meet.google.com/abc-defg-hij';
+const HYBRID_LINKS = {
+  'Google Meet': MEET,
+  Zoom: 'https://us02web.zoom.us/j/123456789?pwd=abc',
+  'Microsoft Teams': 'https://teams.microsoft.com/l/meetup-join/19%3ameeting_abc%40thread.v2/0',
+  Discord: 'https://discord.gg/abcdEFG'
+};
+// One event at 2026-12-03 with the given LOCATION (omitted when null) and DESCRIPTION.
+function eventWith(location, description) {
+  const lines = ['UID:loc', 'SUMMARY:Data Pipes Working Group', 'DTSTART:20261203T090000Z'];
+  if (location !== null) lines.push('LOCATION:' + location);
+  if (description) lines.push('DESCRIPTION:' + description);
+  return run(ics(lines), '2026-10-07T00:00:00Z')[0];
+}
+
+test('online LOCATION values (exact or prefixed, any case) are not venues', () => {
+  ['Online', 'Online Meeting', 'Online (Zoom)', 'Virtual', 'Virtual Meeting', 'Remote',
+    'Zoom', 'Zoom Meeting', 'Zoom meeting room', 'Microsoft Teams', 'Microsoft Teams Meeting', 'Teams',
+    'Google Meet', 'Google Meet Meeting', 'GOOGLE MEET Meeting', 'Discord', 'Discord Meeting',
+    '  online  ', 'ONLINE', 'zoom', 'Online Meeting - Zoom', 'Online via Microsoft Teams', 'Online Event', 'Remote Meeting',
+    'Zoom Webinar', 'Google Meet - Weekly Call', 'MS Teams Meeting'].forEach((l) => {
+    assert.strictEqual(ev.locationLooksPhysical(l), false, l);
+  });
+});
+
+test('physical LOCATION values stay venues, even when they mention a platform later on', () => {
+  ['Bangkok, Thailand', 'Bengaluru, India', 'Hyderabad, India', 'New York, USA', 'London, UK',
+    'Zoom Conference Centre, Bangkok', 'Room 4, Online Learning Hub', 'Teamsters Hall, Chicago', 'Onlineshop HQ, Berlin',
+    'Online Learning Centre, London', 'Online Learning Institute, London', 'Virtual Reality Lab, Bengaluru', 'Remote Research Centre, Berlin',
+    'Teams Building, Hyderabad', 'Google Meet Conference Hall', 'Online-first Hub, Lisbon'].forEach((l) => {
+    assert.strictEqual(ev.locationLooksPhysical(l), true, l);
+  });
+});
+
+test('TBD / TBA stay in-person (unconfirmed venue, not an online call)', () => {
+  ['TBD', 'TBA', 'tbd', 'tba', 'TBD - Venue', 'TBA - Location'].forEach((l) => {
+    assert.strictEqual(ev.locationLooksPhysical(l), true, l);
+    const e = eventWith(l);
+    assert.strictEqual(e.category, 'in-person', l);
+    assert.strictEqual(e.location, l, l);
+  });
+});
+
+test('online LOCATION with a join link is a working group and shows no venue', () => {
+  [['Online', MEET], ['Google Meet', MEET], ['Zoom Meeting', HYBRID_LINKS.Zoom], ['Microsoft Teams Meeting', HYBRID_LINKS['Microsoft Teams']], ['Online (Zoom)', HYBRID_LINKS.Zoom]].forEach(([l, link]) => {
+    const e = eventWith(l, 'Join at ' + link);
+    assert.strictEqual(e.category, 'working-group', l);
+    assert.strictEqual(e.isOnline, true, l);
+    assert.ok(e.joinUrl, l);
+    assert.strictEqual(e.location, null, l);
+  });
+});
+
+test('online LOCATION without a link is a working group and keeps its text for the card', () => {
+  ['Online', 'Zoom', 'Google Meet', 'Microsoft Teams', 'Online (Zoom)'].forEach((l) => {
+    const e = eventWith(l);
+    assert.strictEqual(e.category, 'working-group', l);
+    assert.strictEqual(e.isOnline, false, l);
+    assert.strictEqual(e.joinUrl, null, l);
+    assert.strictEqual(e.location, l, l);
+  });
+});
+
+test('hybrid events (address + join link) stay in-person and keep address and link', () => {
+  Object.entries(HYBRID_LINKS).forEach(([name, link]) => {
+    const e = eventWith('Bengaluru\\, India', 'Join on ' + name + ': ' + link);
+    assert.strictEqual(e.category, 'in-person', name);
+    assert.strictEqual(e.isOnline, true, name);
+    assert.strictEqual(e.location, 'Bengaluru, India', name);
+    assert.ok(e.joinUrl, name);
+  });
+  assert.strictEqual(eventWith('Bengaluru\\, India', 'Join at ' + MEET).joinUrl, MEET);
+});
+
+test('"Community Call" titles stay community whatever the LOCATION', () => {
+  ['Online', 'Bangkok\\, Thailand', 'TBD'].forEach((l) => {
+    const e = run(ics(['UID:cc', 'SUMMARY:OHS Community Call', 'DTSTART:20261203T090000Z', 'LOCATION:' + l]), '2026-10-07T00:00:00Z')[0];
+    assert.strictEqual(e.category, 'community', l);
+  });
+});
+
+test('missing, empty and malformed LOCATION / links do not break categorisation', () => {
+  [null, '', '   '].forEach((l) => {
+    assert.strictEqual(ev.locationLooksPhysical(l), false, String(l));
+    assert.strictEqual(eventWith(l).category, 'working-group', String(l));
+  });
+  assert.strictEqual(ev.locationLooksPhysical(undefined), false);
+  assert.strictEqual(eventWith(null).location, null);
+  const e = eventWith('Bangkok\\, Thailand', 'Join at https://meet.google.com/');
+  assert.strictEqual(e.category, 'in-person');
+  assert.strictEqual(e.location, 'Bangkok, Thailand');
+  assert.strictEqual(eventWith('Online', 'Join at not-a-url').category, 'working-group');
+});
+
 test('monthly BYSETPOS (Outlook-style "2nd Thursday")', () => {
   const out = run(ics(['UID:s1', 'SUMMARY:Call', 'DTSTART:20260108T150000Z', 'RRULE:FREQ=MONTHLY;BYDAY=TH;BYSETPOS=2']), '2026-10-01T00:00:00Z');
   assert.strictEqual(out[0].start, '2026-10-08T15:00:00.000Z');
